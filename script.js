@@ -78,11 +78,19 @@ taskList.addEventListener("click", (evt) => {
     if (!dltBtn) return;
 
     const taskItem = dltBtn.closest(".task");
+    const checkbox = taskItem.querySelector(".check");
+
+    if (checkbox.checked) {
+        compCount--;
+        updateCompleted(compCount);
+    } else {
+        actCount--;
+        updateActive(actCount);
+    }
+    
     taskItem.remove();
-    taskCount --;
-    actCount --;
-    updateActive(actCount);
-    updateEmptyState()
+    taskCount--;
+    updateEmptyState();
 })
 
 taskList.addEventListener("change", (evt) => {
